@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime outputs
+output_images/
+*.log
+logs/
+*.tmp
+*.temp
+
+# Dataset / scraped images
+images/
+
+# Keep best model, ignore other local large model artifacts as needed
+character_final.pth
