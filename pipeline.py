@@ -174,4 +174,4 @@ if __name__ == '__main__':
     show_data_summary()
     
     print("✓ 数据处理完成！")
-    print("下一步运行: python train.py")
+    print("下一步运行: python train_pytorch.py")

@@ -69,9 +69,8 @@ C:/Users/16947/anaconda3/Scripts/conda.exe run -p c:\Users\16947\Downloads\proje
 ✓ 耗时: 30-60 分钟（取决于GPU）
 
 输出文件：
-  - character.h5     (HDF5 格式模型)
-  - pb/model2.pb     (Protocol Buffer 格式)
-  - training_history.png  (训练曲线)
+   - character_best.pth   (最佳模型权重)
+   - character_final.pth  (最终模型权重)
 
 监控指标：
   - 验证准确率应该 > 85%
@@ -99,14 +98,14 @@ C:/Users/16947/anaconda3/Scripts/conda.exe run -p c:\Users\16947\Downloads\proje
 
 方案1：全自动（推荐）
 ```
-python bug.py && python split_genshin_data.py && python train.py && python recognizer.py
+python bug.py && python split_genshin_data.py && python train_pytorch.py && python recognizer.py
 ```
 
 方案2：逐步执行（可监控进度）
 ```
 python bug.py                    # 步骤1: 下载 (10-30分钟)
 python split_genshin_data.py     # 步骤2: 分割 (<1分钟)
-python train.py                  # 步骤3: 训练 (30-60分钟)
+python train_pytorch.py          # 步骤3: 训练 (30-60分钟)
 python recognizer.py             # 步骤4: 测试 (实时)
 ```
 
@@ -124,7 +123,7 @@ python recognizer.py             # 步骤4: 测试 (实时)
    ✓ 优先保留高清、大脸的头像
    ✓ 删除不相关的搜索结果
 
-3. 调整训练参数（编辑 train.py）
+3. 调整训练参数（编辑 train_pytorch.py）
    ✓ 增加 epochs (现在50，改为100-150)
    ✓ 调整 learning_rate (现在0.001，可试0.0005)
    ✓ 增加数据增强强度 (rotation_range, zoom_range)
@@ -188,15 +187,15 @@ A: 可以！但需要：
 
 bug.py                      原神爬虫脚本（改进版）
 split_genshin_data.py       数据分割脚本
-train.py                    模型训练脚本
+train_pytorch.py            模型训练脚本
 recognizer.py               模型识别脚本
 collect_video.py            视频采集脚本（可选）
 
 selfpick/train/             训练数据 (0/1/2/3/4)
 selfpick/validation/        验证数据 (0/1/2/3/4)
 
-character.h5                训练好的模型（HDF5）
-pb/model2.pb                转换后的模型（PB）
+character_best.pth          最佳模型权重
+character_final.pth         最终模型权重
 training_history.png        训练曲线图
 
 ========================================================================
@@ -207,7 +206,7 @@ training_history.png        训练曲线图
 1. 运行 python bug.py
 2. 等待下载完成
 3. 运行 python split_genshin_data.py
-4. 运行 python train.py
+4. 运行 python train_pytorch.py
 5. 运行 python recognizer.py 查看效果
 
 遇到问题？检查这个文件或控制台输出信息。
